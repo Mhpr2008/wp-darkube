@@ -1,0 +1,16 @@
+version: "3.8"
+
+services:
+  wordpress:
+    build: .
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: db.tondar.svc:3306
+      WORDPRESS_DB_NAME: wordpress
+      WORDPRESS_DB_USER: wpuser
+      WORDPRESS_DB_PASSWORD: wppass
+    volumes:
+      - wordpress_data:/var/www/html
+
+volumes:
+  wordpress_data:
